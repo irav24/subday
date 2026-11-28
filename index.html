@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Suhani 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f4a0b0;
+    --blush: #fce4ec;
+    --petal: #f8bbd0;
+    --deep: #c2185b;
+    --cream: #fff9f9;
+    --text: #5d2a42;
+    --gold: #f9c6c9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  #petal-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(252,228,236,0.85) 0%, rgba(255,249,249,0.4) 100%);
+    z-index: -1;
+  }
+
+  .date-badge {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.6s forwards;
+    position: relative;
+  }
+
+  .hero-name span {
+    display: block;
+    font-style: italic;
+    color: var(--deep);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-style: italic;
+    font-weight: 300;
+    color: #b06080;
+    margin-top: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1s forwards;
+    letter-spacing: 0.05em;
+  }
+
+  .hearts-row {
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.3s forwards;
+    font-size: 1.4rem;
+    letter-spacing: 0.5rem;
+    color: var(--rose);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #c090a8;
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, #c090a8, transparent);
+    margin: 0.5rem auto 0;
+    animation: pulse 2s ease infinite;
+  }
+
+  /* ── Photo section ── */
+  .photo-section {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6rem 2rem;
+    background: linear-gradient(180deg, transparent, rgba(248,187,208,0.15) 30%, rgba(248,187,208,0.15) 70%, transparent);
+  }
+
+  .photo-frame {
+    position: relative;
+    width: min(420px, 88vw);
+    aspect-ratio: 3/4;
+    border-radius: 60% 60% 50% 50% / 40% 40% 60% 60%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--petal), var(--blush), #f9c6c9);
+    box-shadow:
+      0 0 0 8px rgba(244,160,176,0.3),
+      0 0 0 16px rgba(244,160,176,0.12),
+      0 30px 80px rgba(194,24,91,0.18);
+    opacity: 0;
+    transform: scale(0.92) translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .photo-frame.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* ── Wish section ── */
+  .wish-section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem 8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .wish-ornament {
+    font-size: 2rem;
+    letter-spacing: 0.6rem;
+    color: var(--rose);
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .wish-ornament.visible { opacity: 1; transform: translateY(0); }
+
+  .wish-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.3;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.2s, transform 1s ease 0.2s;
+  }
+  .wish-title.visible { opacity: 1; transform: translateY(0); }
+
+  .wish-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+    margin: 2rem auto;
+    opacity: 0;
+    transition: opacity 1s ease 0.4s;
+  }
+  .wish-divider.visible { opacity: 1; }
+
+  .wish-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.9;
+    color: #7a4060;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+  }
+  .wish-text.visible { opacity: 1; transform: translateY(0); }
+
+  .wish-sign {
+    margin-top: 3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--deep);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.7s, transform 1s ease 0.7s;
+  }
+  .wish-sign.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── Floating hearts ── */
+  .float-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.2rem;
+    animation: floatHeart 4s ease-in forwards;
+    z-index: 999;
+  }
+
+  /* ── Music button ── */
+  .music-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: white;
+    border: 1.5px solid var(--rose);
+    box-shadow: 0 4px 20px rgba(194,24,91,0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    z-index: 100;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .music-btn:hover { transform: scale(1.1); box-shadow: 0 6px 25px rgba(194,24,91,0.25); }
+  .music-btn.playing { animation: spin 4s linear infinite; }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes floatHeart {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    80%  { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(-180px) scale(1.4); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  /* ── Cake Section ── */
+  .cake-section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cake-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .cake-heading.visible { opacity: 1; transform: translateY(0); }
+
+  .cake-sub {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #b06080;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transition: opacity 1s ease 0.2s;
+  }
+  .cake-sub.visible { opacity: 1; }
+
+  .cut-cake-btn {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2.8rem;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(194,24,91,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s, box-shadow 0.3s;
+  }
+  .cut-cake-btn.visible { opacity: 1; transform: translateY(0); }
+  .cut-cake-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 36px rgba(194,24,91,0.4); }
+
+  .cake-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    background: linear-gradient(160deg, #1a0a12 0%, #2d0a1e 50%, #1a0a12 100%);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 2rem 1rem 3rem;
+    gap: 0;
+  }
+  .cake-modal.open { display: flex; animation: fadeIn 0.7s ease; }
+
+  #cakeCanvas {
+    display: block;
+    width: min(420px, 90vw);
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .blow-hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: rgba(255,220,235,0.8);
+    margin-top: 1.2rem;
+    letter-spacing: 0.06em;
+    animation: pulse 2s ease infinite;
+    min-height: 2rem;
+  }
+
+  .cake-wish-msg {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: #fce4ec;
+    text-align: center;
+    line-height: 1.8;
+    max-width: 420px;
+    padding: 0 1.5rem;
+    animation: fadeUp 1s ease forwards;
+  }
+  .cake-wish-msg.show { display: block; }
+
+  .cake-close {
+    margin-top: 1.5rem;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.6rem;
+    border-radius: 50px;
+    border: 1px solid rgba(244,160,176,0.5);
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: none;
+  }
+  .cake-close.show { display: block; }
+  .cake-close:hover { background: var(--rose); border-color: var(--rose); color: white; }
+
+  /* ── Tulip Garden Section ── */
+  .garden-section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .garden-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .garden-heading.visible { opacity: 1; transform: translateY(0); }
+
+  .garden-sub {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #b06080;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transition: opacity 1s ease 0.2s;
+  }
+  .garden-sub.visible { opacity: 1; }
+
+  .garden-viewport {
+    position: relative;
+    width: min(700px, 95vw);
+    height: min(420px, 60vw);
+    min-height: 260px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(194,24,91,0.18), 0 0 0 1px rgba(244,160,176,0.3);
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+  }
+  .garden-viewport.visible { opacity: 1; transform: translateY(0); }
+  .garden-viewport:active { cursor: grabbing; }
+
+  #gardenCanvas { display: block; width: 100%; height: 100%; }
+
+  .garden-hint {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c090a8;
+    opacity: 0;
+    transition: opacity 1s ease 0.6s;
+  }
+  .garden-hint.visible { opacity: 1; }
+
+  .garden-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(93,42,66,0.88);
+    backdrop-filter: blur(10px);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .garden-lightbox.open { display: flex; animation: fadeIn 0.5s ease; }
+
+  .lightbox-frame {
+    position: relative;
+    max-width: min(480px, 88vw);
+    max-height: 70vh;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 0 4px rgba(244,160,176,0.5), 0 20px 60px rgba(0,0,0,0.4);
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  .lightbox-frame img { width: 100%; height: 100%; max-height: 70vh; object-fit: contain; display: block; background: #2d0a1e; }
+
+  .lightbox-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.05em;
+  }
+
+  .lightbox-close {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.6rem;
+    border-radius: 50px;
+    border: 1px solid rgba(244,160,176,0.6);
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .lightbox-close:hover { background: var(--rose); border-color: var(--rose); }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #d4a0b8;
+  }
+
+  /* ── Puzzle Section ── */
+  .puzzle-section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(248,187,208,0.12) 30%, rgba(248,187,208,0.12) 70%, transparent);
+  }
+
+  .puzzle-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .puzzle-heading.visible { opacity: 1; transform: translateY(0); }
+
+  .puzzle-sub {
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #b06080;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transition: opacity 1s ease 0.2s;
+  }
+  .puzzle-sub.visible { opacity: 1; }
+
+  .puzzle-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: min(360px, 88vw);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+  }
+  .puzzle-wrapper.visible { opacity: 1; transform: translateY(0); }
+
+  .puzzle-info {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #b06080;
+  }
+
+  .puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 4px;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(194,24,91,0.15);
+    background: var(--rose);
+    transition: opacity 0.3s;
+  }
+
+  .puzzle-tile {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 4px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    touch-action: manipulation;
+  }
+  .puzzle-tile.dragging {
+    transform: scale(1.06);
+    box-shadow: 0 8px 24px rgba(194,24,91,0.3);
+    z-index: 10;
+    opacity: 0.85;
+  }
+  .puzzle-tile.highlight { box-shadow: inset 0 0 0 3px var(--deep); }
+  .puzzle-tile.selected {
+    box-shadow: inset 0 0 0 4px var(--deep);
+    transform: scale(0.96);
+  }
+  .puzzle-tile canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  .puzzle-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pz-btn {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid var(--rose);
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    color: var(--deep);
+  }
+  .pz-btn:hover { background: var(--rose); color: white; }
+  .pz-btn.primary { background: var(--rose); color: white; border-color: var(--rose); }
+  .pz-btn.primary:hover { background: var(--deep); border-color: var(--deep); }
+
+  .move-counter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: #b06080;
+  }
+
+  .win-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(252,228,236,0.92);
+    backdrop-filter: blur(8px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+  .win-overlay.show { display: flex; animation: fadeIn 0.8s ease forwards; }
+
+  .win-emoji { font-size: 4rem; margin-bottom: 1rem; animation: bounce 1s ease infinite; }
+
+  .win-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 8vw, 4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--deep);
+    margin-bottom: 1rem;
+  }
+
+  .win-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 480px;
+    margin-bottom: 2rem;
+  }
+
+  .win-close {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.7rem 2rem;
+    border-radius: 50px;
+    border: 1px solid var(--rose);
+    cursor: pointer;
+    background: white;
+    color: var(--deep);
+    transition: all 0.3s;
+  }
+  .win-close:hover { background: var(--rose); color: white; }
+
+  .puzzle-grid.solved .puzzle-tile {
+    cursor: default;
+    animation: solvedPop 0.5s ease forwards;
+  }
+  @keyframes solvedPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="petal-canvas"></canvas>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="date-badge">✦ 29 November ✦</div>
+  <h1 class="hero-name">
+    Happy Birthday,
+    <span>Suhani</span>
+  </h1>
+  <p class="hero-sub">Today the world is a little more beautiful because of you.</p>
+  <div class="hearts-row">♡ ♡ ♡</div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- Photo -->
+<section class="photo-section">
+  <div class="photo-frame">
+    <img src="photos/main.jpeg" alt="Suhani" class="permanent-photo">
+  </div>
+</section>
+
+<!-- Wish -->
+<section class="wish-section">
+  <div class="wish-ornament">✦ ✦ ✦</div>
+  <h2 class="wish-title">For you, on this special day</h2>
+  <div class="wish-divider"></div>
+  <p class="wish-text">
+    Dear Suhani,<br><br>
+    On the day the world was given the gift of you —
+    may this birthday feel as warm, as radiant, and as full of joy
+    as you make every moment around you feel.<br><br>
+    You deserve all the flowers, all the softness,
+    and every beautiful thing life has to offer.
+    May this year bring you happiness beyond measure,
+    adventures that take your breath away,
+    and love that fills every corner of your heart.<br><br>
+    Happy Birthday. 🌸
+  </p>
+  <div class="wish-sign">— with all the warmth in the world</div>
+</section>
+
+<!-- Puzzle Game -->
+<section class="puzzle-section">
+  <h2 class="puzzle-heading" id="pzHeading">🌸 A little surprise for you</h2>
+  <p class="puzzle-sub" id="pzSub">Put the pieces back together to reveal something special</p>
+
+  <div class="puzzle-wrapper" id="puzzleWrapper">
+    <p class="puzzle-info" id="puzzleInfo">Tap a piece, then another to swap · or drag ✦</p>
+    <div class="puzzle-grid" id="puzzleGrid"></div>
+    <div class="move-counter" id="moveCounter">0 moves</div>
+    <div class="puzzle-actions">
+      <button class="pz-btn" id="shuffleBtn">Shuffle</button>
+      <button class="pz-btn" id="hintBtn">Peek 👀</button>
+      <button class="pz-btn primary" id="solveBtn">Give up 🥺</button>
+    </div>
+  </div>
+</section>
+
+<!-- Win overlay -->
+<div class="win-overlay" id="winOverlay">
+  <div class="win-emoji">🌸</div>
+  <div class="win-title">You did it, Suhani!</div>
+  <p class="win-msg">
+    Just like you put this puzzle together —<br>
+    you have a way of making everything beautiful,<br>
+    whole, and full of warmth. ♡<br><br>
+    Happy Birthday. This day was made for you. 🎂
+  </p>
+  <button class="win-close" id="winClose">Continue ♡</button>
+</div>
+
+<!-- Cake Section -->
+<section class="cake-section">
+  <h2 class="cake-heading" id="cakeHeading">🎂 Time to make a wish</h2>
+  <p class="cake-sub" id="cakeSub">Click the button, blow out the candles</p>
+  <button class="cut-cake-btn" id="cutCakeBtn">🎂 Cut the Cake</button>
+</section>
+
+<!-- Cake Modal -->
+<div class="cake-modal" id="cakeModal">
+  <canvas id="cakeCanvas" width="420" height="460"></canvas>
+  <div class="blow-hint" id="blowHint">🌬️ blow into your mic to put out the candles...</div>
+  <div class="cake-wish-msg" id="cakeWishMsg">
+    🌸 Happy Birthday, Suhani 🌸<br><br>
+    Close your eyes & make a wish —<br>
+    may everything your heart whispers<br>
+    come true this year. ♡
+  </div>
+  <button class="cake-close" id="cakeClose">back to the garden ♡</button>
+</div>
+
+<!-- Tulip Garden -->
+<section class="garden-section">
+  <h2 class="garden-heading" id="gardenHeading">🌷 Her Garden of Memories</h2>
+  <p class="garden-sub" id="gardenSub">Drag to explore · Tap the tulips — some hide a memory</p>
+
+  <div class="garden-viewport" id="gardenViewport">
+    <canvas id="gardenCanvas"></canvas>
+  </div>
+  <p class="garden-hint" id="gardenHint">← drag to look around the garden →</p>
+</section>
+
+<!-- Lightbox -->
+<div class="garden-lightbox" id="gardenLightbox">
+  <div class="lightbox-frame">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+  <div class="lightbox-caption" id="lightboxCaption">🌷 a bloom for you</div>
+  <button class="lightbox-close" onclick="closeLightbox()">close ♡</button>
+</div>
+
+<footer>made with love, for Suhani · 29 november</footer>
+
+<!-- Music button -->
+<button class="music-btn" id="musicBtn" title="Toggle music">🎵</button>
+<audio id="bgMusic" loop>
+  <source src="hbd.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ════════════════════════════════════════════
+   PHOTOS — put your pictures in a folder called
+   "photos" next to this file, or edit the names here.
+   ════════════════════════════════════════════ */
+const PUZZLE_PHOTO = 'photos/puzzle.jpeg';
+
+const GARDEN_PHOTOS = [
+  'photos/memory1.jpeg',
+  'photos/memory2.jpeg',
+  'photos/memory3.jpeg',
+  'photos/memory4.jpeg',
+  'photos/memory5.jpeg'
+];
+
+// Total tulips in the garden (the photo tulips are hidden at random among them)
+const GARDEN_TULIP_COUNT = 16;
+
+function loadImage(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+// ── Falling petals ──
+const canvas = document.getElementById('petal-canvas');
+const ctx = canvas.getContext('2d');
+let petals = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function createPetal() {
+  return {
+    x: Math.random() * canvas.width,
+    y: -20,
+    size: Math.random() * 14 + 6,
+    speed: Math.random() * 1.2 + 0.4,
+    drift: Math.random() * 1.5 - 0.75,
+    angle: Math.random() * Math.PI * 2,
+    spin: (Math.random() - 0.5) * 0.04,
+    alpha: Math.random() * 0.5 + 0.3,
+    color: ['#f4a0b0','#f8bbd0','#fce4ec','#f9c6c9','#ffcdd2'][Math.floor(Math.random()*5)]
+  };
+}
+
+for (let i = 0; i < 30; i++) {
+  let p = createPetal();
+  p.y = Math.random() * canvas.height;
+  petals.push(p);
+}
+
+function drawPetal(p) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.angle);
+  ctx.globalAlpha = p.alpha;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, p.size * 0.5, p.size, 0, 0, Math.PI * 2);
+  ctx.fillStyle = p.color;
+  ctx.fill();
+  ctx.restore();
+}
+
+function animatePetals() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  petals.forEach(p => {
+    p.y += p.speed;
+    p.x += p.drift;
+    p.angle += p.spin;
+    if (p.y > canvas.height + 20) {
+      Object.assign(p, createPetal());
+      p.y = -20;
+    }
+    drawPetal(p);
+  });
+  if (Math.random() < 0.03 && petals.length < 60) petals.push(createPetal());
+  requestAnimationFrame(animatePetals);
+}
+animatePetals();
+
+// ── Scroll reveal ──
+const revealEls = document.querySelectorAll('.photo-frame, .wish-ornament, .wish-title, .wish-divider, .wish-text, .wish-sign');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── Click hearts ──
+document.addEventListener('click', e => {
+  const hearts = ['♡','🌸','✿','♥','❀'];
+  const h = document.createElement('div');
+  h.className = 'float-heart';
+  h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left = (e.clientX - 10) + 'px';
+  h.style.top  = (e.clientY - 10) + 'px';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4000);
+});
+
+// ── Music ──
+const music = document.getElementById('bgMusic');
+const btn = document.getElementById('musicBtn');
+let playing = false;
+
+btn.addEventListener('click', () => {
+  if (playing) {
+    music.pause();
+    btn.textContent = '🎵';
+    btn.classList.remove('playing');
+  } else {
+    music.play().catch(() => {});
+    btn.textContent = '🎶';
+    btn.classList.add('playing');
+  }
+  playing = !playing;
+});
+
+document.addEventListener('click', function startMusic() {
+  if (!playing) {
+    music.play().then(() => {
+      playing = true;
+      btn.textContent = '🎶';
+      btn.classList.add('playing');
+    }).catch(() => {});
+  }
+  document.removeEventListener('click', startMusic);
+}, { once: true });
+
+/* ════════════════════════════════════════════
+   PUZZLE
+   ════════════════════════════════════════════ */
+let tiles = [];          // tiles[position] = which piece sits there
+let puzzleImg = null;
+let moves = 0;
+let solved = false;
+let selectedPos = null;
+let peeking = false;
+let dragSrc = null;
+const GRID = 3;
+
+const pzReveal = document.querySelectorAll('#pzHeading, #pzSub, #puzzleWrapper');
+const pzObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+pzReveal.forEach(el => pzObs.observe(el));
+
+function initPuzzle() {
+  if (!puzzleImg) return;
+  tiles = Array.from({length: 9}, (_, i) => i);
+  shuffle(tiles);
+  moves = 0;
+  solved = false;
+  selectedPos = null;
+  updateMoveCounter();
+  renderGrid(tiles);
+}
+
+function shuffle(arr) {
+  do {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  } while (isSolved(arr));
+}
+
+function isSolved(arr) {
+  return arr.every((v, i) => v === i);
+}
+
+function updateMoveCounter() {
+  const el = document.getElementById('moveCounter');
+  el.textContent = moves === 0 ? '0 moves' : moves === 1 ? '1 move' : `${moves} moves`;
+}
+
+function renderGrid(order) {
+  const grid = document.getElementById('puzzleGrid');
+  grid.innerHTML = '';
+  grid.classList.remove('solved');
+
+  const size = Math.min(puzzleImg.naturalWidth, puzzleImg.naturalHeight);
+  const ox = (puzzleImg.naturalWidth - size) / 2;
+  const oy = (puzzleImg.naturalHeight - size) / 2;
+  const sliceSz = size / GRID;
+  const tw = Math.max(110, Math.round(grid.offsetWidth / GRID));
+
+  order.forEach((tileIdx, pos) => {
+    const tile = document.createElement('div');
+    tile.className = 'puzzle-tile';
+    if (pos === selectedPos) tile.classList.add('selected');
+    tile.dataset.pos = pos;
+
+    const c = document.createElement('canvas');
+    c.width = tw; c.height = tw;
+    const srcCol = tileIdx % GRID;
+    const srcRow = Math.floor(tileIdx / GRID);
+    c.getContext('2d').drawImage(puzzleImg,
+      ox + srcCol * sliceSz, oy + srcRow * sliceSz, sliceSz, sliceSz,
+      0, 0, tw, tw);
+    tile.appendChild(c);
+
+    // tap to select / swap
+    tile.addEventListener('click', onTileClick);
+
+    // drag & swap (desktop)
+    tile.draggable = true;
+    tile.addEventListener('dragstart', onDragStart);
+    tile.addEventListener('dragover', onDragOver);
+    tile.addEventListener('dragleave', function() { this.classList.remove('highlight'); });
+    tile.addEventListener('drop', onDrop);
+    tile.addEventListener('dragend', onDragEnd);
+
+    grid.appendChild(tile);
+  });
+}
+
+function onTileClick() {
+  if (solved || peeking) return;
+  const pos = +this.dataset.pos;
+  if (selectedPos === null) {
+    selectedPos = pos;
+    renderGrid(tiles);
+  } else if (selectedPos === pos) {
+    selectedPos = null;
+    renderGrid(tiles);
+  } else {
+    const a = selectedPos;
+    selectedPos = null;
+    swapTiles(a, pos);
+  }
+}
+
+function onDragStart(e) {
+  if (solved || peeking) { e.preventDefault(); return; }
+  dragSrc = this;
+  this.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', this.dataset.pos);
+}
+function onDragOver(e) {
+  e.preventDefault();
+  this.classList.add('highlight');
+}
+function onDrop(e) {
+  e.preventDefault();
+  this.classList.remove('highlight');
+  if (!dragSrc || dragSrc === this) return;
+  selectedPos = null;
+  swapTiles(+dragSrc.dataset.pos, +this.dataset.pos);
+}
+function onDragEnd() {
+  this.classList.remove('dragging');
+  document.querySelectorAll('.puzzle-tile').forEach(t => t.classList.remove('highlight'));
+  dragSrc = null;
+}
+
+function swapTiles(posA, posB) {
+  if (solved) return;
+  [tiles[posA], tiles[posB]] = [tiles[posB], tiles[posA]];
+  moves++;
+  updateMoveCounter();
+  renderGrid(tiles);
+  if (isSolved(tiles)) {
+    solved = true;
+    document.getElementById('puzzleGrid').classList.add('solved');
+    setTimeout(showWin, 700);
+  }
+}
+
+function showWin() {
+  document.getElementById('winOverlay').classList.add('show');
+  for (let i = 0; i < 18; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = ['♥','🌸','✿','♡','❀'][Math.floor(Math.random()*5)];
+      h.style.left = (Math.random() * window.innerWidth) + 'px';
+      h.style.top  = (Math.random() * window.innerHeight * 0.7 + window.innerHeight * 0.15) + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }, i * 80);
+  }
+}
+
+document.getElementById('winClose').addEventListener('click', () => {
+  document.getElementById('winOverlay').classList.remove('show');
+});
+
+document.getElementById('shuffleBtn').addEventListener('click', initPuzzle);
+
+document.getElementById('hintBtn').addEventListener('click', () => {
+  if (peeking || !puzzleImg || solved) return;
+  peeking = true;
+  const grid = document.getElementById('puzzleGrid');
+  renderGrid(Array.from({length: 9}, (_, i) => i));
+  grid.style.opacity = '0.85';
+  setTimeout(() => {
+    renderGrid(tiles);
+    grid.style.opacity = '1';
+    peeking = false;
+  }, 1500);
+});
+
+document.getElementById('solveBtn').addEventListener('click', () => {
+  if (!puzzleImg || solved) return;
+  tiles = Array.from({length: 9}, (_, i) => i);
+  solved = true;
+  selectedPos = null;
+  renderGrid(tiles);
+  document.getElementById('puzzleGrid').classList.add('solved');
+  setTimeout(showWin, 500);
+});
+
+/* ════════════════════════════════════════════
+   CAKE
+   ════════════════════════════════════════════ */
+const cakeReveal = document.querySelectorAll('#cakeHeading,#cakeSub,#cutCakeBtn');
+const cakeObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+cakeReveal.forEach(el => cakeObs.observe(el));
+
+const cakeCvs = document.getElementById('cakeCanvas');
+const cCtx    = cakeCvs.getContext('2d');
+const NUM_CANDLES = 5;
+let candles = [];
+let cakeAnimId = null;
+let audioCtx = null, analyser = null, micStream = null;
+let allBlownOut = false;
+let cakeTime = 0;
+let sparkles = [];
+
+function initCandles() {
+  allBlownOut = false;
+  sparkles = [];
+  const W = cakeCvs.width;
+  const cakeTop = 220;
+  candles = [];
+  for (let i = 0; i < NUM_CANDLES; i++) {
+    const x = W * 0.18 + (i / (NUM_CANDLES - 1)) * W * 0.64;
+    candles.push({ x, y: cakeTop, lit: true, flicker: Math.random(), flickerT: Math.random() * Math.PI * 2 });
+  }
+}
+
+function drawCake(t) {
+  const W = cakeCvs.width, H = cakeCvs.height;
+  cCtx.clearRect(0, 0, W, H);
+
+  for (let i = 0; i < 40; i++) {
+    const sx = (i * 137.5) % W;
+    const sy = (i * 79.3) % (H * 0.55);
+    const sr = 0.5 + (i % 3) * 0.5;
+    const sa = 0.3 + Math.sin(t * 0.8 + i) * 0.2;
+    cCtx.beginPath();
+    cCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+    cCtx.fillStyle = `rgba(255,220,235,${sa})`;
+    cCtx.fill();
+  }
+
+  const cx = W / 2, cy = 310;
+  const cw = W * 0.72, ch1 = 70, ch2 = 55;
+
+  drawTier(cx, cy, cw, ch1, ['#f9a8d4','#ec4899','#db2777'], ['#fce7f3','#fbcfe8'], t);
+  drawTier(cx, cy - ch1 - 10, cw * 0.7, ch2, ['#fda4af','#f43f5e','#e11d48'], ['#fff1f2','#ffe4e6'], t);
+
+  cCtx.beginPath();
+  cCtx.ellipse(cx, cy + ch1 * 0.5 + 6, cw * 0.55 + 10, 12, 0, 0, Math.PI * 2);
+  cCtx.fillStyle = 'rgba(255,255,255,0.15)';
+  cCtx.fill();
+
+  drawDrips(cx, cy - ch1 - 10, cw * 0.7, ch2);
+
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2 + t * 0.3;
+    const dx = cx + Math.cos(angle) * cw * 0.28;
+    const dy = cy - 10 + Math.sin(angle) * 8;
+    cCtx.beginPath();
+    cCtx.arc(dx, dy, 4, 0, Math.PI * 2);
+    cCtx.fillStyle = i % 2 === 0 ? '#fde68a' : '#fff';
+    cCtx.globalAlpha = 0.8;
+    cCtx.fill();
+    cCtx.globalAlpha = 1;
+  }
+
+  candles.forEach(c => {
+    c.flickerT += 0.12;
+    const flk = Math.sin(c.flickerT) * 2;
+    const candleH = 38;
+    const candleW = 10;
+    const cy2 = c.y - candleH;
+
+    const cg = cCtx.createLinearGradient(c.x - candleW/2, 0, c.x + candleW/2, 0);
+    cg.addColorStop(0, '#fde68a');
+    cg.addColorStop(0.5, '#fef9c3');
+    cg.addColorStop(1, '#fcd34d');
+    cCtx.fillStyle = cg;
+    cCtx.beginPath();
+    cCtx.roundRect(c.x - candleW/2, cy2, candleW, candleH, 3);
+    cCtx.fill();
+
+    cCtx.fillStyle = 'rgba(254,243,199,0.7)';
+    cCtx.beginPath();
+    cCtx.ellipse(c.x + 2, cy2 + 6, 3, 5, 0.3, 0, Math.PI * 2);
+    cCtx.fill();
+
+    if (c.lit) {
+      const fx = c.x + flk * 0.5, fy = cy2;
+      const glowR = cCtx.createRadialGradient(fx, fy, 0, fx, fy, 22);
+      glowR.addColorStop(0, 'rgba(255,200,50,0.35)');
+      glowR.addColorStop(1, 'rgba(255,100,0,0)');
+      cCtx.beginPath();
+      cCtx.arc(fx, fy, 22, 0, Math.PI * 2);
+      cCtx.fillStyle = glowR;
+      cCtx.fill();
+
+      cCtx.save();
+      cCtx.translate(fx, fy);
+      cCtx.beginPath();
+      cCtx.moveTo(0, 0);
+      cCtx.bezierCurveTo(-6 + flk, -8, -4 + flk, -18, 0, -22 + flk);
+      cCtx.bezierCurveTo(4 + flk, -18, 6 + flk, -8, 0, 0);
+      const fg = cCtx.createLinearGradient(0, -22, 0, 0);
+      fg.addColorStop(0, '#fff7ed');
+      fg.addColorStop(0.3, '#fde68a');
+      fg.addColorStop(0.7, '#fb923c');
+      fg.addColorStop(1, '#dc2626');
+      cCtx.fillStyle = fg;
+      cCtx.fill();
+      cCtx.restore();
+    } else {
+      const sa = Math.min(1, (t - (c.outTime || 0)) * 0.5);
+      if (sa > 0) {
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, 0.5 - sa * 0.5);
+        cCtx.strokeStyle = 'rgba(200,180,200,0.6)';
+        cCtx.lineWidth = 1.5;
+        cCtx.beginPath();
+        cCtx.moveTo(c.x, cy2);
+        cCtx.bezierCurveTo(c.x + 5, cy2 - 15, c.x - 5, cy2 - 30, c.x, cy2 - 45);
+        cCtx.stroke();
+        cCtx.restore();
+      }
+    }
+  });
+
+  sparkles = sparkles.filter(s => s.life > 0);
+  sparkles.forEach(s => {
+    s.x += s.vx; s.y += s.vy; s.vy += 0.15; s.life -= 0.02;
+    cCtx.globalAlpha = s.life;
+    cCtx.beginPath();
+    cCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    cCtx.fillStyle = s.col;
+    cCtx.fill();
+    cCtx.globalAlpha = 1;
+  });
+}
+
+function drawTier(cx, cy, w, h, bodyColors, frostColors, t) {
+  cCtx.beginPath();
+  cCtx.ellipse(cx, cy + h * 0.5 + 4, w * 0.48, 10, 0, 0, Math.PI * 2);
+  cCtx.fillStyle = 'rgba(0,0,0,0.18)';
+  cCtx.fill();
+
+  const bg = cCtx.createLinearGradient(cx - w/2, cy, cx + w/2, cy + h);
+  bg.addColorStop(0, bodyColors[0]);
+  bg.addColorStop(0.5, bodyColors[1]);
+  bg.addColorStop(1, bodyColors[2]);
+  cCtx.beginPath();
+  cCtx.roundRect(cx - w/2, cy - h/2, w, h, [8, 8, 14, 14]);
+  cCtx.fillStyle = bg;
+  cCtx.fill();
+
+  const fg = cCtx.createLinearGradient(cx - w/2, cy - h/2 - 10, cx + w/2, cy - h/2 + 10);
+  fg.addColorStop(0, frostColors[0]);
+  fg.addColorStop(1, frostColors[1]);
+  cCtx.beginPath();
+  cCtx.ellipse(cx, cy - h/2, w/2, 10, 0, 0, Math.PI * 2);
+  cCtx.fillStyle = fg;
+  cCtx.fill();
+}
+
+function drawDrips(cx, cy, w, h) {
+  [-0.3, -0.1, 0.1, 0.3].forEach(offset => {
+    const dx = cx + offset * w;
+    const dy = cy - h / 2;
+    cCtx.beginPath();
+    cCtx.moveTo(dx - 5, dy);
+    cCtx.bezierCurveTo(dx - 4, dy + 8, dx + 4, dy + 12, dx + 3, dy + 18);
+    cCtx.bezierCurveTo(dx + 5, dy + 18, dx + 7, dy + 10, dx + 6, dy);
+    cCtx.fillStyle = 'rgba(255,255,255,0.6)';
+    cCtx.fill();
+  });
+}
+
+function cakeLoop() {
+  cakeTime += 0.016;
+  drawCake(cakeTime);
+  cakeAnimId = requestAnimationFrame(cakeLoop);
+}
+
+function spawnSparkles(x, y) {
+  for (let i = 0; i < 14; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const spd = 1.5 + Math.random() * 3;
+    sparkles.push({
+      x, y, vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd - 2,
+      r: 2 + Math.random() * 3, life: 1,
+      col: ['#fde68a','#fca5a5','#f9a8d4','#fff','#fcd34d'][Math.floor(Math.random()*5)]
+    });
+  }
+}
+
+async function startMic() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    micStream = stream;
+    audioCtx  = new (window.AudioContext || window.webkitAudioContext)();
+    await audioCtx.resume();
+    const src = audioCtx.createMediaStreamSource(stream);
+    analyser  = audioCtx.createAnalyser();
+    analyser.fftSize = 512;
+    analyser.smoothingTimeConstant = 0.3;
+    src.connect(analyser);
+    document.getElementById('blowHint').textContent = '🌬️ mic ready — blow gently into your mic...';
+    listenForBlow();
+  } catch(e) {
+    document.getElementById('blowHint').textContent = '🎂 No mic access — click each candle to blow it out!';
+    cakeCvs.addEventListener('click', handleCakeClick);
+  }
+}
+
+function handleCakeClick(ev) {
+  const rect = cakeCvs.getBoundingClientRect();
+  const scaleX = cakeCvs.width / rect.width;
+  const scaleY = cakeCvs.height / rect.height;
+  const mx = (ev.clientX - rect.left) * scaleX;
+  const my = (ev.clientY - rect.top)  * scaleY;
+  candles.forEach(cd => {
+    if (cd.lit && Math.abs(mx - cd.x) < 36 && Math.abs(my - (cd.y - 25)) < 50) {
+      cd.lit = false; cd.outTime = cakeTime;
+      spawnSparkles(cd.x, cd.y - 20);
+    }
+  });
+  checkAllOut();
+}
+
+function listenForBlow() {
+  const data = new Uint8Array(analyser.fftSize);
+  let blowCooldown = 0;
+
+  function check() {
+    if (allBlownOut || !analyser) return;
+    analyser.getByteTimeDomainData(data);
+
+    let sum = 0;
+    for (let i = 0; i < data.length; i++) {
+      const val = (data[i] - 128) / 128;
+      sum += val * val;
+    }
+    const rms = Math.sqrt(sum / data.length);
+
+    blowCooldown--;
+    if (rms > 0.08 && blowCooldown <= 0) {
+      blowCooldown = 18;
+      const lit = candles.filter(c => c.lit);
+      if (lit.length > 0) {
+        const c = lit[Math.floor(Math.random() * lit.length)];
+        c.lit = false; c.outTime = cakeTime;
+        spawnSparkles(c.x, c.y - 20);
+        const remaining = candles.filter(cd => cd.lit).length;
+        if (remaining > 0) {
+          document.getElementById('blowHint').textContent =
+            `🌬️ ${remaining} candle${remaining > 1 ? 's' : ''} left — keep blowing!`;
+        }
+        checkAllOut();
+      }
+    }
+    requestAnimationFrame(check);
+  }
+  check();
+}
+
+function checkAllOut() {
+  const anyLit = candles.some(c => c.lit);
+  if (!anyLit && !allBlownOut) {
+    allBlownOut = true;
+    stopMic();
+    setTimeout(() => {
+      document.getElementById('blowHint').textContent = '🎉 All candles out! Make your wish...';
+      setTimeout(() => {
+        document.getElementById('blowHint').style.display = 'none';
+        document.getElementById('cakeWishMsg').classList.add('show');
+        document.getElementById('cakeClose').classList.add('show');
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => {
+            const h = document.createElement('div');
+            h.className = 'float-heart';
+            h.textContent = ['🌸','♡','✿','🎂','♥'][Math.floor(Math.random()*5)];
+            h.style.left = (Math.random() * window.innerWidth) + 'px';
+            h.style.top  = (Math.random() * window.innerHeight * 0.6 + window.innerHeight * 0.2) + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+          }, i * 100);
+        }
+      }, 1200);
+    }, 400);
+  }
+}
+
+function stopMic() {
+  if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+  if (audioCtx)  { audioCtx.close(); audioCtx = null; }
+  analyser = null;
+}
+
+document.getElementById('cutCakeBtn').addEventListener('click', () => {
+  document.getElementById('cakeModal').classList.add('open');
+  document.getElementById('blowHint').style.display = 'block';
+  document.getElementById('cakeWishMsg').classList.remove('show');
+  document.getElementById('cakeClose').classList.remove('show');
+  initCandles();
+  if (!cakeAnimId) cakeLoop();
+  startMic();
+});
+
+document.getElementById('cakeClose').addEventListener('click', () => {
+  document.getElementById('cakeModal').classList.remove('open');
+  stopMic();
+  cancelAnimationFrame(cakeAnimId);
+  cakeAnimId = null;
+  allBlownOut = false;
+  cakeCvs.removeEventListener('click', handleCakeClick);
+});
+
+/* ════════════════════════════════════════════
+   TULIP GARDEN
+   ════════════════════════════════════════════ */
+const gardenVP   = document.getElementById('gardenViewport');
+const gardenCvs  = document.getElementById('gardenCanvas');
+const gCtx       = gardenCvs.getContext('2d');
+let gardenPhotos = [];   // { img, src }
+let gardenOffset = 0;
+let gardenDragging = false, gardenDragStartX = 0, gardenDragOffsetStart = 0;
+let gardenTouchStartX = 0, gardenTouchStartY = 0, gardenTouchLocked = false;
+let bloomStates  = [];
+let gardenAnimId = null;
+let gardenTime   = 0;
+const WORLD_W    = 2400;
+
+const gReveal = document.querySelectorAll('#gardenHeading,#gardenSub,#gardenViewport,#gardenHint');
+const gObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+gReveal.forEach(el => gObs.observe(el));
+
+function resizeGarden() {
+  gardenCvs.width  = gardenVP.offsetWidth  || 600;
+  gardenCvs.height = gardenVP.offsetHeight || 320;
+}
+
+function tulipColor() {
+  const cols = [
+    ['#e8405a','#c0102e'],['#f472b6','#db2777'],
+    ['#fb923c','#ea580c'],['#a78bfa','#7c3aed'],
+    ['#f9c6c9','#f4a0b0'],['#fde68a','#f59e0b'],
+  ];
+  return cols[Math.floor(Math.random() * cols.length)];
+}
+
+function placeTulips() {
+  const n = Math.max(GARDEN_TULIP_COUNT, gardenPhotos.length);
+  const H = gardenCvs.height;
+  const spacing = WORLD_W / (n + 1);
+
+  // pick random tulips to hold the photos
+  const slots = Array.from({length: n}, (_, i) => i);
+  for (let i = slots.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [slots[i], slots[j]] = [slots[j], slots[i]];
+  }
+  const photoSlot = {};
+  gardenPhotos.forEach((_, p) => { photoSlot[slots[p]] = p; });
+
+  bloomStates = [];
+  for (let i = 0; i < n; i++) {
+    const x = spacing * (i + 1) + (Math.random() - 0.5) * spacing * 0.45;
+    const row = Math.random();
+    bloomStates.push({
+      x, baseY: H * (0.52 + row * 0.28),
+      row, scale: 0.55 + row * 0.75,
+      col: tulipColor(),
+      bloom: false, bloomT: 0,
+      photoIdx: (i in photoSlot) ? photoSlot[i] : -1,
+      hovered: false,
+      swayOffset: Math.random() * Math.PI * 2,
+      swaySpeed: 0.4 + Math.random() * 0.5
+    });
+  }
+  bloomStates.sort((a, b) => a.row - b.row);
+}
+
+function drawCloud(cx, cy, r) {
+  gCtx.save(); gCtx.globalAlpha = 0.4; gCtx.fillStyle = 'white';
+  [[0,0,r],[r*0.6,-r*0.2,r*0.7],[r*1.1,0,r*0.8],[-r*0.55,-r*0.1,r*0.65]].forEach(([dx,dy,sr]) => {
+    gCtx.beginPath(); gCtx.arc(cx+dx, cy+dy, sr, 0, Math.PI*2); gCtx.fill();
+  });
+  gCtx.restore();
+}
+
+function drawBackground() {
+  const W = gardenCvs.width, H = gardenCvs.height;
+  const sky = gCtx.createLinearGradient(0,0,0,H*0.6);
+  sky.addColorStop(0,'#fce4ec'); sky.addColorStop(1,'#fff9f9');
+  gCtx.fillStyle = sky; gCtx.fillRect(0,0,W,H);
+  drawCloud(W*0.12,H*0.1,50); drawCloud(W*0.52,H*0.07,70); drawCloud(W*0.8,H*0.13,45);
+  const gnd = gCtx.createLinearGradient(0,H*0.55,0,H);
+  gnd.addColorStop(0,'#d4edda'); gnd.addColorStop(0.4,'#a8d5a2'); gnd.addColorStop(1,'#7cb87a');
+  gCtx.fillStyle = gnd;
+  gCtx.beginPath(); gCtx.moveTo(0,H*0.58);
+  gCtx.bezierCurveTo(W*0.25,H*0.52,W*0.75,H*0.62,W,H*0.56);
+  gCtx.lineTo(W,H); gCtx.lineTo(0,H); gCtx.closePath(); gCtx.fill();
+  gCtx.strokeStyle='#6aab68'; gCtx.lineWidth=1.5;
+  for(let i=0;i<55;i++){
+    const gx=(i/55)*W, gy=H*(0.56+Math.sin(i*1.9)*0.04);
+    gCtx.beginPath(); gCtx.moveTo(gx,gy+8);
+    gCtx.quadraticCurveTo(gx+4,gy-8,gx+2,gy-14); gCtx.stroke();
+  }
+}
+
+function drawTulip(t, screenX, time) {
+  const s = t.scale;
+  const sway = Math.sin(time * t.swaySpeed + t.swayOffset) * 4 * s;
+  const bx = screenX + sway, by = t.baseY;
+  const bT = t.bloomT;
+  gCtx.save(); gCtx.translate(bx, by);
+  const stemH = 88 * s;
+  gCtx.beginPath(); gCtx.moveTo(0,0);
+  gCtx.bezierCurveTo(sway*0.5,-stemH*0.4,sway*-0.3,-stemH*0.7,0,-stemH);
+  gCtx.strokeStyle='#4a7c3f'; gCtx.lineWidth=3*s; gCtx.lineCap='round'; gCtx.stroke();
+  gCtx.save(); gCtx.translate(0,-stemH*0.45); gCtx.rotate(-0.3+Math.sin(time*t.swaySpeed+t.swayOffset)*0.05);
+  gCtx.beginPath(); gCtx.ellipse(-10*s,0,18*s,7*s,-0.5,0,Math.PI*2);
+  gCtx.fillStyle='#5a9e4a'; gCtx.fill(); gCtx.restore();
+  const fx=0, fy=-stemH-8*s;
+  const pw=(18+bT*10)*s, ph=(28+bT*6)*s;
+  gCtx.save(); gCtx.translate(fx,fy);
+  for(let p=0;p<6;p++){
+    const ang=(p/6)*Math.PI*2+(bT*0.4), sp=bT*0.55;
+    gCtx.save(); gCtx.rotate(ang); gCtx.translate(0,-pw*0.3*sp);
+    gCtx.beginPath(); gCtx.ellipse(0,-ph*0.5,pw*(0.4+sp*0.3),ph*(0.5+sp*0.1),0,0,Math.PI*2);
+    const gr=gCtx.createRadialGradient(0,-ph*0.3,0,0,-ph*0.5,ph*0.6);
+    gr.addColorStop(0,t.col[0]); gr.addColorStop(1,t.col[1]);
+    gCtx.fillStyle=gr; gCtx.globalAlpha=0.92; gCtx.fill(); gCtx.restore();
+  }
+  if(bT>0.1){
+    gCtx.globalAlpha=bT; gCtx.beginPath(); gCtx.arc(0,0,10*s*bT,0,Math.PI*2);
+    gCtx.fillStyle='#fde68a'; gCtx.fill();
+  }
+  if(bT>0.5 && t.photoIdx>=0 && gardenPhotos[t.photoIdx]){
+    const a=(bT-0.5)*2, r=ph*0.55*bT;
+    gCtx.globalAlpha=a*0.95;
+    gCtx.save(); gCtx.beginPath(); gCtx.arc(0,0,r,0,Math.PI*2); gCtx.clip();
+    const pi=gardenPhotos[t.photoIdx].img, ps=r*2;
+    // cover-crop the photo into the circle
+    const side=Math.min(pi.naturalWidth,pi.naturalHeight);
+    const sx=(pi.naturalWidth-side)/2, sy=(pi.naturalHeight-side)/2;
+    gCtx.drawImage(pi,sx,sy,side,side,-ps/2,-ps/2,ps,ps); gCtx.restore();
+    gCtx.globalAlpha=a*0.7; gCtx.beginPath(); gCtx.arc(0,0,r,0,Math.PI*2);
+    gCtx.strokeStyle='rgba(255,255,255,0.8)'; gCtx.lineWidth=2.5; gCtx.stroke();
+  }
+  gCtx.globalAlpha=1;
+  if(t.hovered){
+    gCtx.beginPath(); gCtx.arc(0,0,pw*0.9,0,Math.PI*2);
+    gCtx.strokeStyle='rgba(255,255,255,0.55)'; gCtx.lineWidth=2; gCtx.stroke();
+  }
+  gCtx.restore(); gCtx.restore();
+}
+
+function drawScrollBar(W,H) {
+  const bw=W*0.28,bh=3,bx=(W-bw)/2,by=H-14;
+  const maxO=WORLD_W-W, prog=maxO>0?gardenOffset/maxO:0;
+  gCtx.save(); gCtx.globalAlpha=0.3; gCtx.fillStyle='#f4a0b0';
+  gCtx.beginPath(); gCtx.roundRect(bx,by,bw,bh,2); gCtx.fill();
+  gCtx.globalAlpha=0.7; gCtx.fillStyle='#c2185b';
+  const tw=bw*0.22;
+  gCtx.beginPath(); gCtx.roundRect(bx+prog*(bw-tw),by,tw,bh,2); gCtx.fill();
+  gCtx.restore();
+}
+
+function gardenLoop() {
+  gardenTime += 0.016;
+  const W=gardenCvs.width, H=gardenCvs.height;
+  gCtx.clearRect(0,0,W,H);
+  drawBackground();
+  const maxO=Math.max(0,WORLD_W-W);
+  gardenOffset=Math.max(0,Math.min(gardenOffset,maxO));
+  bloomStates.forEach(t=>{
+    if(t.bloom && t.bloomT<1) t.bloomT=Math.min(1,t.bloomT+0.04);
+    if(!t.bloom && t.bloomT>0) t.bloomT=Math.max(0,t.bloomT-0.04);
+  });
+  bloomStates.forEach(t=>{
+    const sx=t.x-gardenOffset;
+    if(sx<-120||sx>W+120) return;
+    drawTulip(t,sx,gardenTime);
+  });
+  drawScrollBar(W,H);
+  gardenAnimId=requestAnimationFrame(gardenLoop);
+}
+
+function tulipAtScreen(sx,sy){
+  for(let i=bloomStates.length-1;i>=0;i--){
+    const t=bloomStates[i];
+    const tx=t.x-gardenOffset;
+    const stemH=88*t.scale;
+    const fy=t.baseY-stemH-8*t.scale;
+    const r=32*t.scale;
+    const dx=sx-tx,dy=sy-fy;
+    if(dx*dx+dy*dy<r*r) return t;
+  }
+  return null;
+}
+
+gardenCvs.addEventListener('mousedown', e=>{
+  gardenDragging=true; gardenDragStartX=e.clientX; gardenDragOffsetStart=gardenOffset;
+});
+window.addEventListener('mousemove', e=>{
+  if(gardenDragging) gardenOffset=gardenDragOffsetStart-(e.clientX-gardenDragStartX);
+  const rect=gardenCvs.getBoundingClientRect();
+  const sx=(e.clientX-rect.left)*(gardenCvs.width/rect.width);
+  const sy=(e.clientY-rect.top)*(gardenCvs.height/rect.height);
+  bloomStates.forEach(t=>t.hovered=false);
+  const ht=tulipAtScreen(sx,sy);
+  if(ht){ ht.hovered=true; gardenCvs.style.cursor='pointer'; }
+  else gardenCvs.style.cursor=gardenDragging?'grabbing':'grab';
+});
+window.addEventListener('mouseup', e=>{
+  if(!gardenDragging) return;
+  const moved=Math.abs(e.clientX-gardenDragStartX);
+  gardenDragging=false; gardenCvs.style.cursor='grab';
+  if(moved<6){
+    const rect=gardenCvs.getBoundingClientRect();
+    const sx=(e.clientX-rect.left)*(gardenCvs.width/rect.width);
+    const sy=(e.clientY-rect.top)*(gardenCvs.height/rect.height);
+    const t=tulipAtScreen(sx,sy);
+    if(t) toggleBloom(t);
+  }
+});
+
+// touch: horizontal swipe pans the garden, vertical swipe still scrolls the page
+gardenCvs.addEventListener('touchstart',e=>{
+  gardenTouchStartX=e.touches[0].clientX;
+  gardenTouchStartY=e.touches[0].clientY;
+  gardenDragOffsetStart=gardenOffset;
+  gardenTouchLocked=false;
+},{passive:true});
+gardenCvs.addEventListener('touchmove',e=>{
+  const dx=e.touches[0].clientX-gardenTouchStartX;
+  const dy=e.touches[0].clientY-gardenTouchStartY;
+  if(!gardenTouchLocked && Math.abs(dx)>Math.abs(dy) && Math.abs(dx)>6) gardenTouchLocked=true;
+  if(gardenTouchLocked){
+    e.preventDefault();
+    gardenOffset=gardenDragOffsetStart-dx;
+  }
+},{passive:false});
+gardenCvs.addEventListener('touchend',e=>{
+  const t2=e.changedTouches[0];
+  const moved=Math.abs(t2.clientX-gardenTouchStartX)+Math.abs(t2.clientY-gardenTouchStartY);
+  if(moved<10){
+    const rect=gardenCvs.getBoundingClientRect();
+    const sx=(t2.clientX-rect.left)*(gardenCvs.width/rect.width);
+    const sy=(t2.clientY-rect.top)*(gardenCvs.height/rect.height);
+    const t=tulipAtScreen(sx,sy);
+    if(t) toggleBloom(t);
+  }
+});
+
+function toggleBloom(t){
+  t.bloom=!t.bloom;
+  if(t.bloom && t.photoIdx>=0) setTimeout(()=>openLightbox(t.photoIdx),600);
+}
+
+function openLightbox(idx){
+  if(idx<0||!gardenPhotos[idx]) return;
+  document.getElementById('lightboxImg').src=gardenPhotos[idx].src;
+  const caps=['🌷 a bloom just for you','🌸 a memory, pressed in petals',
+    '✿ you are the prettiest thing in this garden','🌷 found you, hiding in the tulips',
+    '♡ this one bloomed because you arrived','🌸 every petal whispers your name',
+    '🌷 a moment kept safe, inside a flower','✿ this bloom waited just for you'];
+  document.getElementById('lightboxCaption').textContent=caps[idx%caps.length];
+  document.getElementById('gardenLightbox').classList.add('open');
+}
+
+function closeLightbox(){
+  document.getElementById('gardenLightbox').classList.remove('open');
+}
+
+/* ════════════════════════════════════════════
+   START
+   ════════════════════════════════════════════ */
+window.addEventListener('load', async () => {
+  // garden starts right away (plain tulips), photos join as they load
+  resizeGarden(); placeTulips(); gardenLoop();
+
+  const [pz, ...gp] = await Promise.all([
+    loadImage(PUZZLE_PHOTO),
+    ...GARDEN_PHOTOS.map(loadImage)
+  ]);
+
+  gardenPhotos = gp
+    .map((img, i) => img ? { img, src: GARDEN_PHOTOS[i] } : null)
+    .filter(Boolean);
+  placeTulips();
+
+  puzzleImg = pz;
+  if (puzzleImg) {
+    initPuzzle();
+  } else {
+    document.getElementById('puzzleInfo').textContent = 'Puzzle photo not found — add ' + PUZZLE_PHOTO;
+  }
+});
+
+window.addEventListener('resize', () => {
+  resizeGarden(); placeTulips();
+  if (puzzleImg && !peeking) renderGrid(tiles);
+});
+</script>
+</body>
+</html>
